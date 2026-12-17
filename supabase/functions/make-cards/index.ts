@@ -1,9 +1,16 @@
 // Writes practice flashcards from the user's own call notes for one firm, using Claude.
 // Needs a secret: npx supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
-// Deploy: npx supabase functions deploy make-cards
+// Deploy: npx supabase functions deploy make-cards --no-verify-jwt (the function checks the token itself through row level security)
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
 const MODEL = Deno.env.get('ANTHROPIC_MODEL') ?? 'claude-sonnet-5-5';
+function publishableKey(): string {
+  try {
+    const keys = JSON.parse(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS') ?? '{}');
+    if (keys.default) return keys.default;
+  } catch { /* fall back to the legacy key */ }
+  return Deno.env.get('SUPABASE_ANON_KEY')!;
+}
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } });
 
 Deno.serve(async (req) => {
@@ -14,7 +21,7 @@ Deno.serve(async (req) => {
   const { firmId } = await req.json().catch(() => ({}));
   if (typeof firmId !== 'string') return json({ error: 'firmId required' }, 400);
   // Reads with the user's own token, so row level security limits this to their data.
-  const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, { global: { headers: { Authorization: auth } } });
+  const db = createClient(Deno.env.get('SUPABASE_URL')!, publishableKey(), { global: { headers: { Authorization: auth } } });
   const [{ data: firm }, { data: contacts }, { data: logs }, { data: cards }, { data: prof }] = await Promise.all([
     db.from('firms').select('data').eq('id', firmId).maybeSingle(),
     db.from('contacts').select('id,data').eq('data->>firmId', firmId),

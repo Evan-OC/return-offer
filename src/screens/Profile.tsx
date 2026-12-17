@@ -1,4 +1,4 @@
-import { Pressable, View } from 'react-native';
+import { Linking, Pressable, View } from 'react-native';
 import { router } from 'expo-router';
 import { useData } from '@/lib/store';
 import { BRAND, useTheme } from '@/lib/theme';
@@ -6,6 +6,7 @@ import { defCycle, initials } from '@/lib/domain';
 import { askPermission } from '@/lib/notify';
 import { exportExcel } from '@/lib/exporter';
 import { sampleItems } from '@/lib/sample';
+import { PRIVACY_URL, SUPPORT_URL } from '@/lib/links';
 import { Card, H1, Icon, P, Row, RowText, Screen, Section, T, Toggle, toast } from '@/components/ui';
 
 export default function Profile() {
@@ -46,6 +47,10 @@ export default function Profile() {
         action(P.logout, 'Sign out', () => { void signOut(); }, 3)]}
     </Card>
     <T size={12} color={th.mute} style={{ paddingHorizontal: 2 }}>Signed in as {session?.user.email}.{lastError ? ' Some changes haven’t synced yet; they’ll retry automatically.' : ''}</T></Section>
+    <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 4 }}>
+      {([['Help', () => Linking.openURL(SUPPORT_URL)], ['Privacy Policy', () => Linking.openURL(PRIVACY_URL)]] as const).map(([l, go]) =>
+        <Pressable key={l} accessibilityRole="link" onPress={go} style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 10 }}><T size={14} color={th.mute}>{l}</T></Pressable>)}
+    </View>
     <Pressable accessibilityRole="button" onPress={() => router.push('/delete')} style={{ alignSelf: 'center', padding: 10 }}><T size={14} color={th.mute} style={{ textDecorationLine: 'underline' }}>Delete account and data</T></Pressable>
   </Screen>;
 }
