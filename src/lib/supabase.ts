@@ -2,10 +2,11 @@ import 'expo-sqlite/localStorage/install';
 import { createClient } from '@supabase/supabase-js';
 import { AppState } from 'react-native';
 
-// Set these in a .env file (see .env.example). The publishable key is safe to ship in the app:
-// row level security in supabase/migrations/0001_init.sql keeps each user's data private.
-const url = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
-const key = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
+// The Return Offer Supabase project. A .env file (see .env.example) can point at a different one.
+// The publishable key is meant to ship inside the app: row level security in
+// supabase/migrations/0001_init.sql keeps each user's data private.
+const url = process.env.EXPO_PUBLIC_SUPABASE_URL || 'https://hwnjhlucwehnyxcfyrze.supabase.co';
+const key = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_EXpFVXI0TgM9p-klNBm5-w_AllnTIq9';
 export const supabaseConfigured = !!url && !!key;
 
 export const supabase = createClient(url || 'https://placeholder.supabase.co', key || 'placeholder', {

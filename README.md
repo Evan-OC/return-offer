@@ -32,9 +32,9 @@ supabase/
 
 1. **Install Node.js** (version 20 or newer) from nodejs.org.
 2. **Get the code:** `git clone https://github.com/<you>/return-offer.git`, then `cd return-offer` and `npm install`.
-3. **Create the database:** in Supabase, open **SQL Editor → New query**, paste all of `supabase/migrations/0001_init.sql`, then click **Run**.
+3. **Create the database:** already done for the Return Offer project. If you ever start a new Supabase project, open **SQL Editor → New query**, paste all of `supabase/migrations/0001_init.sql`, then click **Run**.
 4. **Turn off email confirmation (optional, easier for testing):** go to **Authentication → Sign In / Providers → Email** and switch off **Confirm email**.
-5. **Connect the app:** copy `.env.example` to `.env`. Fill in the Project URL and the Publishable key from **Project Settings → API Keys**.
+5. **Connect the app:** already connected to the Return Offer project in `src/lib/supabase.ts`. To use a different project, copy `.env.example` to `.env` and fill in its URL and Publishable key.
 6. **Run it:** `npx expo start`, then scan the QR code with your iPhone camera. It opens in **Expo Go**.
 
 ## Optional: server functions
